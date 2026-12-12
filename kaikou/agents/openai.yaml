@@ -1,5 +1,5 @@
 interface:
-  display_name: 开口 6.0 · KAIKOU
+  display_name: 开口 6.0.1 · KAIKOU
   short_description: 按表现选课、主动修复、延迟迁移与学习月报
   default_prompt: 使用 $kaikou 恢复我的语料学习进度，按当前阶段继续。
   icon_small: assets/icon.svg

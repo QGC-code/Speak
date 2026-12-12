@@ -25,6 +25,6 @@ rank 由教练先判定别名与覆盖，refs 用唯一原答片段 ID。默认 
 
 ## 6.0 兼容层
 
-继续使用 5.1 的 selected51、KAIKOU51:模式、lessons51 及原有版本锁。版本号写入课程说明，禁止批量改写。普通问答仍走原协议。Python 可在 INPUT 前或 DIAGNOSE 时调用 probe 或 repair（带 prompt），用 answer 接收，resolve 带 outcome 返回 INPUT 或 DIAGNOSE。可 skip 跳过未答专项。finish 需传 outcomes（目标到结果的字典）或 unverified（待验证 ID 列表），覆盖所有目标。Studio 使用独立 attempt，题存脱稿作答、原答存待反馈，notes 写 K6-probe 或 K6-repair 和返回阶段。处理完恢复原课，不得把专项当成常规轮次。
+继续使用 5.1 的 selected51、KAIKOU51:模式、lessons51 及原有版本锁。版本号写入课程说明，禁止批量改写。普通问答仍走原协议。Python 可在 INPUT 前或 DIAGNOSE 时调用 probe 或 repair（带 prompt），用 answer 接收，resolve 带 outcome 返回 INPUT 或 DIAGNOSE。可 skip 跳过未答专项。finish 需传 outcomes（目标到结果的字典）或 unverified（待验证 ID 列表），覆盖所有目标。Studio 使用独立 attempt，题存脱稿作答、原答存待反馈，notes 写 K6-probe 或 K6-repair 和返回阶段。短答处理完恢复原课。成段 probe 传 full_output=True。迁移 finish 或成段探测 resolve 后进入 FOLLOWUP_UPGRADE，publish 附 passage 单独保存升级稿。依次在精读、复习、确认后 continue。REPAIR_READY 普通 continue 直接完成，只有主动要求迁移才 ask。Studio 补学稿另用 <attemptId>-study 的 material，挂在原 attempt 下，不改 selected51。
 
 Studio 依据 resume_practice 的 kaikouProfile 和在线指导保存结构化证据。其他宿主依据 progress-v2.md。无证据时按需查原答，不凭摘要修改原始事实。

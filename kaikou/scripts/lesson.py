@@ -1,4 +1,4 @@
-"""KAIKOU 6.0 pure transitions. Caller supplies linguistic judgments and commits with CAS."""
+"""KAIKOU 6.0.1 pure transitions. Caller supplies linguistic judgments and commits with CAS."""
 
 import re
 from copy import deepcopy
@@ -25,6 +25,9 @@ WEIGHTS = dict(
     recurrence=0.30, transfer=0.25, impact=0.20, relevance=0.15, readiness=0.10
 )
 GATES = dict(
+    REPAIR_READY="COMPLETE",
+    FOLLOWUP_EXPLAIN="FOLLOWUP_REVIEW",
+    FOLLOWUP_REVIEW="FOLLOWUP_READY",
     INPUT="EXPLAIN",
     EXPLAIN="REVIEW",
     REVIEW="READY",
@@ -250,8 +253,19 @@ def transition(state, event):
         outcome = "unobserved" if op == "skip" else event["outcome"]
         if outcome not in ("correct", "failure", "synonym", "unobserved", "uncertain"):
             raise ValueError("invalid outcome")
-        attempts[s.pop("pending")]["outcome"] = outcome
+        source = s.pop("pending")
+        attempts[source]["outcome"] = outcome
+        if op == "resolve" and attempts[source]["kind"] == "probe" and event.get("full_output"):
+            s.update(stage="FOLLOWUP_UPGRADE", study_source=source)
+        else:
+            s["stage"] = s.pop("return_stage")
+    elif phase == "FOLLOWUP_UPGRADE" and op == "publish":
+        measure(event["passage"])
+        attempts[s["study_source"]]["upgrade"] = event["passage"]
+        s["stage"] = "FOLLOWUP_EXPLAIN"
+    elif phase == "FOLLOWUP_READY" and op == "continue":
         s["stage"] = s.pop("return_stage")
+        s.pop("study_source")
     elif op == "stop" and phase in ("DIALOGUE_WAITING", "FOLLOWUP", "OUTPUT", "READY"):
         s.update(
             stage="DIAGNOSE" if s.get("rounds") else "COMPLETE",
@@ -340,7 +354,11 @@ def transition(state, event):
                 or set(s.get("targets", {})) - set(outcomes) - set(deferred)
                 or set(outcomes.values()) - {"correct", "failure", "synonym", "unobserved", "uncertain"}):
             raise ValueError("record outcomes or unresolved targets")
-        s.update(stage="COMPLETE", deferred=deferred, outcomes=outcomes)
+        s.update(deferred=deferred, outcomes=outcomes)
+        if event.get("explicit_skip"):
+            s["stage"] = "COMPLETE"
+        else:
+            s.update(stage="FOLLOWUP_UPGRADE", study_source=s["pending"], return_stage="COMPLETE")
     else:
         raise ValueError("illegal transition")
     log[key] = deepcopy(event)

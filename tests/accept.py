@@ -151,7 +151,7 @@ end = step(
 check(
     "B05",
     end["deferred"] == ["x"]
-    and end["stage"] == "COMPLETE"
+    and end["stage"] == "FOLLOWUP_UPGRADE"
     and rejects(lambda: step(end, "ask", prompt="Again?")),
     end["deferred"],
 )

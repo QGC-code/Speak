@@ -93,7 +93,7 @@
       "id": "B05",
       "category": "budget",
       "given": "复测继续出现错误且预算耗尽",
-      "expected": "延迟复现，不额外生成必学长稿",
+      "expected": "保留原答，进入独立升级稿学习，不再追加测试",
       "status": "not_executed"
     },
     {
