@@ -1,4 +1,5 @@
 # 每日记忆协议
+仅用于 Library 宿主。Studio 只按其课程档案协议读写。
 
 使用既有 KAIKOU-progress.json 的 immersion_v2.daily_memory；第一次读取真实旧文件后增量初始化，不删除旧数据。日记名 KAIKOU-YYYY-MM-DD.md，按 Asia/Shanghai 日期。不是后台定时任务：实际练习交互中自动保存；无人学习的日期不生成虚构记录。
 

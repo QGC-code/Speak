@@ -1,3 +1,4 @@
+以下为 L2/L3 备选素材，按余量选例，简单句仅用 L1。
 # 精讲与迁移示例
 
 例句：I've come to realize that being nervous can prevent me from performing at my best.
@@ -53,4 +54,4 @@
 - We need to strike a balance between speed and quality.
 - It's hard to strike a balance between comfort and progress.
 
-在同一回复依次采用上述结构分析升级稿其余所有句子。有多个待精讲升级稿时分篇编号并完整讲完，不合并、不遗漏。之后独立展示全部升级稿和词块结构复习，再等待继续进入复测或结课。
+只精读唯一精选稿。随后单独整篇复习，继续才复测。

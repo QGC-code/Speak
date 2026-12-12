@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "purpose": "Acceptance specifications, not executed tests. Implement against actual repo.",
+  "status": "not_executed",
+  "case_fixture": "03_CASE_STUDY.md",
+  "instructions": "每项输出实际输入、预期、实际结果、证据及通过/失败/未执行。确定性场景优先自动化；语义行为用真实模型输出审查，不靠关键词存在判定。",
+  "tests": [
+    {
+      "id": "D01",
+      "category": "dialogue",
+      "given": "标准模式三轮且目标充分",
+      "expected": "第三答后进入诊断，仅两次追问",
+      "status": "not_executed"
+    },
+    {
+      "id": "D02",
+      "category": "dialogue",
+      "given": "第二答已充分覆盖目标",
+      "expected": "提前结束，不强制第三轮",
+      "status": "not_executed"
+    },
+    {
+      "id": "D03",
+      "category": "dialogue",
+      "given": "第三答后仍有高价值待验证问题，预算允许",
+      "expected": "仅追加第四轮，之后不得继续常规追问",
+      "status": "not_executed"
+    },
+    {
+      "id": "D04",
+      "category": "dialogue",
+      "given": "用户在第一轮后明确停止",
+      "expected": "结束对话，保存原答和停止原因",
+      "status": "not_executed"
+    },
+    {
+      "id": "D05",
+      "category": "model_behavior",
+      "given": "上一答提出兴趣优先且回报不确定",
+      "expected": "下一题与真实观点有关，仅一道主要开放问题",
+      "status": "not_executed"
+    },
+    {
+      "id": "D06",
+      "category": "model_behavior",
+      "given": "正常答复含可理解语法错误",
+      "expected": "自然回应并追问，不给答案、词块或常规纠错",
+      "status": "not_executed"
+    },
+    {
+      "id": "D07",
+      "category": "dialogue",
+      "given": "同一高价值错误连续出现，重复测试收益低",
+      "expected": "转入修复；非机械问满轮数",
+      "status": "not_executed"
+    },
+    {
+      "id": "D08",
+      "category": "dialogue",
+      "given": "原答意义无法确定或用户明确求助",
+      "expected": "最小澄清/帮助，记录帮助证据；不杜撰语义",
+      "status": "not_executed"
+    },
+    {
+      "id": "B01",
+      "category": "budget",
+      "given": "案例五轮原答与五篇旧稿",
+      "expected": "只生成或指定一篇必学稿；五原答五旧稿不丢失",
+      "status": "not_executed"
+    },
+    {
+      "id": "B02",
+      "category": "budget",
+      "given": "P0候选超过模式上限",
+      "expected": "按可解释理由筛选，剩余去重进P1/P2",
+      "status": "not_executed"
+    },
+    {
+      "id": "B03",
+      "category": "budget",
+      "given": "同义错误候选有多个真实引用",
+      "expected": "合并候选，保留所有来源证据",
+      "status": "not_executed"
+    },
+    {
+      "id": "B04",
+      "category": "budget",
+      "given": "模型生成稿超过词数/句数上限",
+      "expected": "展示前压缩并重检，不创建第二篇必学",
+      "status": "not_executed"
+    },
+    {
+      "id": "B05",
+      "category": "budget",
+      "given": "复测继续出现错误且预算耗尽",
+      "expected": "延迟复现，不额外生成必学长稿",
+      "status": "not_executed"
+    },
+    {
+      "id": "B06",
+      "category": "budget",
+      "given": "轻量/标准/深度分别生成目标与卡片",
+      "expected": "符合各模式约束，卡片不增加未预算的新目标",
+      "status": "not_executed"
+    },
+    {
+      "id": "L01",
+      "category": "model_behavior",
+      "given": "简单句与包含重复错误的难句混合",
+      "expected": "每句覆盖，分别用L1/L2/L3适当深度",
+      "status": "not_executed"
+    },
+    {
+      "id": "L02",
+      "category": "model_behavior",
+      "given": "某P0词块无法自然融入精选语料",
+      "expected": "延迟该词块或重新选稿，不机械塞词或虚称覆盖",
+      "status": "not_executed"
+    },
+    {
+      "id": "L03",
+      "category": "model_behavior",
+      "given": "真实案例最终从幸福优先转为经济底线",
+      "expected": "精选稿保留条件与原意，不改变用户价值观",
+      "status": "not_executed"
+    },
+    {
+      "id": "L04",
+      "category": "state",
+      "given": "精选稿精读已展示，用户继续",
+      "expected": "先独立全文复习，再由继续触发复测",
+      "status": "not_executed"
+    },
+    {
+      "id": "E01",
+      "category": "evidence",
+      "given": "正确同义词但没说目标词",
+      "expected": "沟通成功，目标未观察，不判失败",
+      "status": "not_executed"
+    },
+    {
+      "id": "E02",
+      "category": "evidence",
+      "given": "题面无提示但回看未知",
+      "expected": "记录unknown，不升级S4及以上",
+      "status": "not_executed"
+    },
+    {
+      "id": "E03",
+      "category": "evidence",
+      "given": "用户点击熟悉/朗读/继续",
+      "expected": "仅接触或自评，不计独立掌握",
+      "status": "not_executed"
+    },
+    {
+      "id": "E04",
+      "category": "evidence",
+      "given": "转写中重复与疑似错字",
+      "expected": "保留原答，不推测疲劳/发音/语速或误记错误",
+      "status": "not_executed"
+    },
+    {
+      "id": "E05",
+      "category": "scheduler",
+      "given": "P1进入未来课程且同项已在待复习池",
+      "expected": "合并去重、保留复习日期及证据",
+      "status": "not_executed"
+    },
+    {
+      "id": "S01",
+      "category": "state",
+      "given": "对话未答时用户说继续/重开会话",
+      "expected": "恢复同一准确题目，不增加轮数",
+      "status": "not_executed"
+    },
+    {
+      "id": "S02",
+      "category": "state",
+      "given": "已收到答案但未反馈时中断",
+      "expected": "恢复真实原答和等待反馈状态，不跳过",
+      "status": "not_executed"
+    },
+    {
+      "id": "S03",
+      "category": "state",
+      "given": "同一提交重放两次",
+      "expected": "稳定ID幂等，原答及证据只记一次",
+      "status": "not_executed"
+    },
+    {
+      "id": "S04",
+      "category": "state",
+      "given": "revision冲突或写入失败",
+      "expected": "重读合并或明确失败，不虚报保存成功",
+      "status": "not_executed"
+    },
+    {
+      "id": "S05",
+      "category": "migration",
+      "given": "旧版5篇待精读记录与未知旧字段",
+      "expected": "旧字段及所有原答保留；新精选稿唯一必学；恢复精读前",
+      "status": "not_executed"
+    },
+    {
+      "id": "S06",
+      "category": "migration",
+      "given": "迁移运行两次",
+      "expected": "不重复生成精选稿、不覆盖历史、不虚假掌握",
+      "status": "not_executed"
+    },
+    {
+      "id": "S07",
+      "category": "state",
+      "given": "用户暂停或明确换篇",
+      "expected": "暂停保留断点；换篇保留未验证项目",
+      "status": "not_executed"
+    },
+    {
+      "id": "R01",
+      "category": "regression",
+      "given": "正式IELTS模考与默认课程并存",
+      "expected": "遵循原模考协议，默认课程断点可恢复",
+      "status": "not_executed"
+    },
+    {
+      "id": "R02",
+      "category": "regression",
+      "given": "旧q/S0-S6/到期日期及未知字段",
+      "expected": "完整保留，不从旧q重算独立掌握",
+      "status": "not_executed"
+    },
+    {
+      "id": "R03",
+      "category": "regression",
+      "given": "两宿主使用不同授权存储",
+      "expected": "各自单一事实源，不双写覆盖或假造Schema",
+      "status": "not_executed"
+    },
+    {
+      "id": "P01",
+      "category": "release",
+      "given": "仓库已更新但Studio仍固定旧commit",
+      "expected": "报告版本差异，不认定手机生效",
+      "status": "not_executed"
+    },
+    {
+      "id": "P02",
+      "category": "release",
+      "given": "无Studio服务端源码或部署权限",
+      "expected": "交付可执行部分、明确阻塞及剩余步骤",
+      "status": "not_executed"
+    },
+    {
+      "id": "P03",
+      "category": "release",
+      "given": "测试使用用户已允许公开的本次原答",
+      "expected": "允许案例原答；不带凭证或无关账户数据",
+      "status": "not_executed"
+    },
+    {
+      "id": "P04",
+      "category": "release",
+      "given": "模型行为只经过关键词静态匹配",
+      "expected": "标记未实际行为验证，不报通过",
+      "status": "not_executed"
+    }
+  ]
+}
