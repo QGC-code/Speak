@@ -1,4 +1,4 @@
-"""KAIKOU 5.1 pure transitions. Caller supplies linguistic judgments and commits with CAS."""
+"""KAIKOU 6.0 pure transitions. Caller supplies linguistic judgments and commits with CAS."""
 
 import re
 from copy import deepcopy
@@ -39,8 +39,10 @@ def measure(text):
     # Count contractions as one. Use plain, fully punctuated sentences for publication.
     if not text.strip() or not re.search(r'[.!?]["”]?$', text.strip()):
         raise ValueError("incomplete passage")
+    boundaries = re.sub(r"(?<=\d)\.(?=\d)|\b(?:Dr|Mr|Mrs|Ms|Prof)\.(?=\s+\w)", "", text)
+    boundaries = re.sub(r"\b(?:[A-Z]\.){2,}(?=\s+[a-z])", "", boundaries)
     return len(re.findall(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*", text)), len(
-        re.findall(r"[.!?]+", text)
+        re.findall(r"[.!?]+", boundaries)
     )
 
 
@@ -133,7 +135,7 @@ def evidence(old, event, hint="unknown", day=None, context=None):
     today = date.fromisoformat(day)
     if event == "failure":
         return dict(
-            item, interval_step=0, due=str(today + timedelta(days=1)), last_review=day
+            item, lapsed=True, last_failure=day, interval_step=0, due=str(today + timedelta(days=1)), last_review=day
         )
     level = {
         "exposure": 1,
@@ -145,6 +147,8 @@ def evidence(old, event, hint="unknown", day=None, context=None):
         "guided": 3,
     }.get(event, 0)
     if event == "correct" and hint == "verified_none":
+        if day > item.get("last_failure", ""):
+            item["lapsed"] = False
         history = item.setdefault("independent", [])
         cross = [
             date.fromisoformat(d) for d, c in history if c and context and c != context
@@ -159,8 +163,10 @@ def evidence(old, event, hint="unknown", day=None, context=None):
                 last_review=day,
                 due=str(today + timedelta(days=(1, 3, 7, 14, 30)[step])),
             )
-    elif event == "correct" and hint == "guided":
+    elif event == "correct" and hint in ("guided", "keyword", "full"):
         level = 3
+    if event == "correct":
+        item.setdefault("due", str(today + timedelta(days=1)))
     if level:
         item["level"] = "S" + str(max(int(item.get("level", "S0")[1:]), level))
         item.setdefault("due", str(today + timedelta(days=1)))
@@ -173,6 +179,8 @@ def decide(count, mode, facts):
     for reason in ("exhausted", "stuck", "repair", "low_twice"):
         if facts.get(reason):
             return reason
+    if mode == "standard" and count >= 3 and not facts.get("valuable"):
+        return "covered"
     if facts.get("unclear"):
         return "clarify"
     if facts.get("help"):
@@ -225,7 +233,26 @@ def transition(state, event):
         return s
     mode = s.get("mode", "standard")
     attempts = s.setdefault("attempts", {})
-    if op == "stop" and phase in ("DIALOGUE_WAITING", "FOLLOWUP", "OUTPUT", "READY"):
+    if op in ("probe", "repair") and phase == {"probe":"INPUT", "repair":"DIAGNOSE"}[op]:
+        if op in s or not event["prompt"].strip() or event["prompt"].count("?") > 1:
+            raise ValueError("one supplemental question")
+        attempts[key] = dict(prompt=event["prompt"], kind=op, help="guided" if op == "repair" else None)
+        s[op] = key
+        s.update(stage="EXTRA_WAIT", pending=key, return_stage=phase)
+    elif phase in ("EXTRA_WAIT", "EXTRA_FEEDBACK") and op == "continue":
+        return s
+    elif phase == "EXTRA_WAIT" and op == "answer":
+        if event["question"] != s["pending"] or not event["raw"].strip():
+            raise ValueError("answer")
+        attempts[s["pending"]]["raw"] = event["raw"]
+        s["stage"] = "EXTRA_FEEDBACK"
+    elif (phase == "EXTRA_WAIT" and op == "skip") or (phase == "EXTRA_FEEDBACK" and op == "resolve"):
+        outcome = "unobserved" if op == "skip" else event["outcome"]
+        if outcome not in ("correct", "failure", "synonym", "unobserved", "uncertain"):
+            raise ValueError("invalid outcome")
+        attempts[s.pop("pending")]["outcome"] = outcome
+        s["stage"] = s.pop("return_stage")
+    elif op == "stop" and phase in ("DIALOGUE_WAITING", "FOLLOWUP", "OUTPUT", "READY"):
         s.update(
             stage="DIAGNOSE" if s.get("rounds") else "COMPLETE",
             stop_reason="stop",
@@ -306,7 +333,14 @@ def transition(state, event):
             repair_sentence_index=0,
         )
     elif op == "finish" and phase == "RETEST_PENDING":
-        s.update(stage="COMPLETE", deferred=event.get("unverified", []))
+        outcomes = event.get("outcomes", {})
+        deferred = event.get("unverified", [])
+        if (not isinstance(outcomes, dict) or not isinstance(deferred, list)
+                or not (outcomes or deferred)
+                or set(s.get("targets", {})) - set(outcomes) - set(deferred)
+                or set(outcomes.values()) - {"correct", "failure", "synonym", "unobserved", "uncertain"}):
+            raise ValueError("record outcomes or unresolved targets")
+        s.update(stage="COMPLETE", deferred=deferred, outcomes=outcomes)
     else:
         raise ValueError("illegal transition")
     log[key] = deepcopy(event)

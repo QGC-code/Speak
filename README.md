@@ -1,11 +1,9 @@
-# 开口 KAIKOU 5.1
+# 开口 KAIKOU 6.0
 
-英文口语训练，面向生活、雅思与工作。说「开口」或「继续开口」。标准课计划三轮，可能提前停止，最多四轮。全课只精选一篇升级稿。按句精读后单独回顾，继续才换场景迁移。明确说「雅思口语模考」使用原独立考官流程。
+说「开口」或「继续开口」。从最近的真实表现选择一个重点。新课可在展示材料前换场景复现旧项。对话后先尝试修复一处关键表达，再进入反馈和一篇精选稿。精读、独立复习、迁移和正式雅思模考仍分开进行。说「学习月报」查看实际证据与待验证项。
 
-## 安装与验证
+备份已安装版本，从本仓库下载源码，使用完整 kaikou 文件夹更新同名个人技能。支持 ZIP 的客户端可在仓库根目录执行 `zip -r kaikou-6.0.zip kaikou -x '*/__pycache__/*'`。重新授权自己的学习档案，不合并不同宿主。旧课程沿用原有断点、记录编号和原答。遇到旧客户端时保留新增记录，切回兼容版本后再续练。
 
-从 [5.1 发布页](https://github.com/QGC-code/Speak/releases/tag/v5.1.0) 下载 kaikou-5.1.zip 并核对 SHA256SUMS。备份旧个人技能，在 ChatGPT 技能管理中用压缩包更新同名 kaikou，确认 SKILL.md 和界面描述均为 5.1。若客户端只支持新建，先保留旧版备份，避免同时启用同名版本。Codex 可把解压后的 kaikou 放入个人 skills 目录。新会话核实加载的技能版本和单稿规则。另行授权原有学习档案，包内不含私人路径。
+Studio 单独部署。同步本提交 SKILL.md 第 2 至 6 节和来源 SHA 到 lib/kaikou-baseline.json，更新策略及存档适配。部署后用 resume_practice 核对版本、提交、教学正文与原课程断点。6.0 新证据逐次积累，旧原答可按需复查，不回填虚构的独立性。真实听力和发音训练取决于宿主音频能力。
 
-Studio 独立发布。用合并提交的 SKILL.md 第2节至第7节前内容更新 lib/kaikou-baseline.json 的 teaching 和 commit，同步策略与服务端，测试、构建并保持原访问范围部署。用 resume_practice 验证返回版本、来源 SHA 和教学正文，随后按 archiveLessonId 回读。详见 [宿主协议](kaikou/references/hosts.md) 和 [发布说明](CHANGELOG.md)。
-
-Python 3.10+ 在仓库根运行 `python3 -B tests/accept.py`。标准库即可。用显式检查和 [独立模型记录](tests/model.md) 分别验收控制逻辑与实际语言表现。运行时只需安装 kaikou 目录，tests 中为获准公开的独立案例，不导入生产档案。
+Python 3.10+ 从仓库根运行 `python3 -B tests/accept.py` 和 `python3 -B tests/v6.py`。前者保留 5.1 回归检查，后者验证新增控制逻辑。历史演练见 tests/model.md。这些检查不能证明长期提分。

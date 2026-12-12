@@ -22,3 +22,7 @@
 - 每个阶段及答复保存实际增量。版本冲突时重读最新文件，按 event_id 去重追加，维护其他会话字段。cursor 冲突不得覆盖更新的另一课，保留各 lesson cursor 并选最近明确活跃课；不要重复增加次数。保存前校验 JSON、唯一 ID 和引用有效性。
 
 调度借鉴（不是内置算法）：Lute https://github.com/LuteOrg/lute-v3 的文本学习、FluentAnyLang https://github.com/Jim-Elijah/fluent-any-lang 的逐句听读、FSRS https://github.com/open-spaced-repetition/fsrs4anki 的按复习表现调度。研究参考 https://doi.org/10.1002/tesq.445 和 https://doi.org/10.1177/13621688211053525。固定间隔是可调的初始策略，并非声称最佳。
+
+### 6.0 证据适配
+
+full、keyword、guided 均按有帮助处理。none_reported 和 unknown 不推断为 verified_none。另存证据来源，只有可核实独立条件才传 verified_none。level 保留历史最高，lapsed 表示当前待再验证，last_failure 记录失误日期。首次正确但帮助未知时设次日观察，不赋独立等级。复测按原题、日期、场景和提示标记留证。按区间统计时保留历史作为间隔依据，只统计区间内的实际作答。
