@@ -5,7 +5,7 @@
 建议结构：
 - version: 2
 - cursor: lesson_id, stage, sentence_index (从0起), review_shown, pending_question, repair_round, updated_at；保存原文、句子数组与目标ID，另存最近纠错语料，确保断点可恢复。
-- 兼容 2.2 增量字段：repair_passage、repair_sentences、repair_sentence_index（从0起，表示下一句）、repair_review_shown、repair_after_review（RETEST 或 COMPLETE）。已展示整篇不代表精讲完成。2.3 新增 repair_passages，按稳定作答事件ID追加每篇升级稿的原答引用、完整文本、句子数组、作答顺序、精讲状态、回顾状态，保留旧 cursor 字段作为当前稿件指针，不覆盖先前稿件。一次性精讲全部待讲稿件后推进各稿索引至句数；未讲完不标完成。旧数据根据已核实原答、已有升级稿和笔记懒初始化，不伪造缺失记录；旧 RETEST 已出题先处理真实答复，用户要求补精读则按原顺序恢复所有已核实稿件。每次完整精讲、回顾及明确跳过分别保存事件；事件ID包含课程和作答事件ID。只展示不产生独立掌握证据。
+- 保留旧 repair_passages 和所有 repair_* 字段快照。在 immersion_v2.lessons51[lesson_id] 保存 mode、预算用量、轮次、阶段、原题、原答、反馈状态、目标、唯一必学材料、可选旧稿、索引、停止原因和事件。旧 OUTPUT 有题则等待，有答待评则先评。旧 REPAIR 有稿未讲则恢复精读前。原指针与新状态分层，已有新状态优先。已展示的精读推进至复习，复习后等待继续。旧 RETEST 待答不重出。
 - items: 以稳定类型+规范化词块/句型标识索引，每项含 type, canonical, legacy_id (如匹配), level, due, interval_step, last_review, evidence_ids。
 - events: 追加记录，唯一 event_id（同一实际回答或展示阶段与目标ID的稳定组合，重试复用）、lesson_id, time, topic, item_id, event_type, prompt, learner_excerpt, hint, correctness, naturalness, evidence_note, modality。event_type 区分 exposure, comprehension, guided, recall, transfer, failure, not_observed, correction, stage_change；hint: full, keyword, none_reported, unknown。明确无提示但是否回看无法确定时记录 none_reported，不声称监控到用户行为。
 - weaknesses: 语法或搭配模式，真实原句、改法、观察次数、最近时间、待练状态；疑似转写不计。
