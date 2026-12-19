@@ -1,6 +1,6 @@
 """Offline first-reply checks. Run python -B tests/start.py from the repository.
 
-These verify the rules shipped to Studio and the markup, not live routing or a client.
+These check the repository rules and markup, not deployment or live client behavior.
 """
 
 import io
@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from kaikou.scripts import cards
+from kaikou.scripts import cards, lesson
 
 
 class FirstReply(unittest.TestCase):
@@ -32,10 +32,27 @@ class FirstReply(unittest.TestCase):
             self.assertIn("开始学英语", target)
             self.assertIn("html preview", target)
 
-    def test_first_reply_includes_card_without_second_request(self):
-        self.assertRegex(self.studio, r"(?:首条|首轮|首次|第一条|第一轮|第一则|首个)[^\n]{0,40}"
-                                      r"(?:自动|默认|直接|必须)[^\n]{0,60}html preview")
-        self.assertRegex(self.studio, r"新课[^\n]{0,70}原文[^\n]{0,70}卡")
+    def test_resume_is_automatic_cards_are_optional(self):
+        launcher = (ROOT / "kaikou/agents/openai.yaml").read_text(encoding="utf-8-sig")
+        self.assertIn("resume_practice", self.studio)
+        for target in (self.metadata, self.studio, launcher):
+            self.assertIn("按需", target)
+            self.assertNotRegex(target, r"(?:首轮|第一条教学回复).{0,26}(?:默认|自动|必须).{0,28}(?:出卡|交互卡|html preview)")
+        self.assertNotIn("有可练内容时，默认", self.studio)
+
+    def test_when_to_offer_and_when_to_skip(self):
+        self.assertIn("无需额外口令", self.studio)
+        self.assertIn("先回忆再核对", self.studio)
+        self.assertIn("易混表达", self.studio)
+        self.assertRegex(self.studio, r"自然对话[^\n]*完整朗读[^\n]*不出卡")
+        self.assertRegex(self.studio, r"迁移待答[^\n]*默认用文字")
+
+    def test_no_minimum_deck_size_per_lesson(self):
+        for mode, cap in lesson.LIMITS.items():
+            with self.subTest(mode=mode):
+                lesson.validate(mode, "Call me later.", {"call": "chunk"}, cards=[])
+                row = next(line for line in self.studio.splitlines() if line.startswith(mode + " |"))
+                self.assertEqual(row.split("|")[4].strip(), "0–" + str(cap.cards))
 
     def test_pending_question_never_preloads_help(self):
         rule = next((p for p in self.studio.split("\n- ") if "render_prompt" in p), "")
