@@ -27,9 +27,9 @@
 
 语义边界：prevent 重在阻止某行为实现；stop somebody from doing 在口语也常见；make it difficult to do 更弱，只说造成困难，不保证完全阻止。
 
-复习后单独测试：Tell me about a challenge you face when meeting new people. 不在题面列目标表达；若答得自然但用了其他同义表达，记目标未观察。
+复习后仅按明确要求单独测试。示例为 Tell me about a challenge you face when meeting new people. 不在题面列目标表达；若答得自然但用了其他同义表达，记目标未观察。
 
-纠错示例：用户说 nervous prevent me to be good。纠正 Being nervous prevents me from performing at my best. 明确形容词不能直接充当这种主语、动名词作单数、prevent + 宾语 + from + -ing。不要把转写重复计成错误；先展示完整改写语料，下一轮一次性逐句精讲全文并自适应选择性拆解，完整精讲与整篇回顾后才问复测。
+纠错示例：用户说 nervous prevent me to be good。纠正 Being nervous prevents me from performing at my best. 明确形容词不能直接充当这种主语、动名词作单数、prevent + 宾语 + from + -ing。不要把转写重复计成错误；先展示完整改写语料，下一轮一次性逐句精讲全文并自适应选择性拆解，完整精讲与整篇回顾后，仅在用户明确要求或需要恢复既有待答题时复测。
 
 ## 个人化升级稿精讲示例
 
@@ -54,4 +54,4 @@
 - We need to strike a balance between speed and quality.
 - It's hard to strike a balance between comfort and progress.
 
-只精读唯一精选稿。随后单独整篇复习，继续才复测。
+只精读唯一精选稿。随后单独整篇复习。正常“继续”按主流程结课或换篇，用户明确要求加练时再复测。已发出的待答题保留原断点，测试时不附带答案卡。
