@@ -1,7 +1,7 @@
 interface:
-  display_name: 开口 6.0.2 · KAIKOU
-  short_description: 说“开始学英语”接续进度，按需翻卡复习
-  default_prompt: 使用 $kaikou 开始学英语，恢复当前进度。按需用卡片帮助回忆或辨析，连续对话和待答时保持原有节奏。
+  display_name: Learning Studio · 学习工作台
+  short_description: 英语、编程、质量工程分科接续，按需翻卡
+  default_prompt: 使用 $kaikou 打开 Learning Studio，有明确科目就恢复该科练习，否则让我选英语、编程或质量工程。直接在聊天里学，按需出卡。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:
