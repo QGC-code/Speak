@@ -224,6 +224,8 @@ def _judge(v, s, r, t, e):
         raise ValueError("help type")
     if help_type == "verified_none" and e.get("verification") != "controlled":
         raise ValueError("independence requires verified conditions")
+    if help_type == "verified_none":
+        t["verification"] = "controlled"
     t.update(focus=key,context=ctx,help=help_type,outcome=outcome)
     if outcome not in ("correct","failure"):
         return

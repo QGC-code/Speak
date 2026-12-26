@@ -1,0 +1,32 @@
+{
+  "publisher": "Speaking Studio",
+  "version": "7.0.1",
+  "rulesHash": "fabd45503248e3a7f7f29f876fa5002d0c1bb1f71d9333408b93491b2b9f270d",
+  "files": {
+    "agents/openai.yaml": "e6307f71805afca47ddc812f4ec6c971993599687e5b8ef7a19b0aa917424047",
+    "assets/icon.svg": "9be88f8dd4c5e658961515c71389eafd45142ffa68bcae58e8dcff57d178ed91",
+    "assets/scenes.json": "aa90e1feb6e26c38f96cb84bfc8192b7c4083c60dc0341faecf8898e5ba34931",
+    "references/daily-memory.md": "7d941e1795bf01b38a67e56e8fb78ca2911a082bf6df5183207794a8559da0a6",
+    "references/experience.md": "d990591142359376b91db0ddee3cc7127c0ddef1dcfe40c94ead9e870f756f83",
+    "references/hosts.md": "0dbb96cb4c761fb095ec92a6575aab5e326978fec9549d3bd4ce76250640fc21",
+    "references/ielts-examiner/exam-protocol.md": "584e0ea2c9bac29cc989197c8cfd7be377eecaab82c307dfc9e8623cadc7710c",
+    "references/ielts-examiner/examiner-SKILL.md": "27d8af5694e307cbf2b7ecbb89b0c705fffeb081016d4710c0c0a0f6e5ee2e2f",
+    "references/ielts-examiner/question-bank-part-1.md": "45d1171a2cf6012cd9965d07a2f2c060053bbb03e99421475e989c4a78d25b15",
+    "references/ielts-examiner/question-bank-part-2.md": "dcd1e249b13ab0bfd4697e4cc720cbdf542004dd2d55dcdbcd1f4d8a9bc87d50",
+    "references/ielts-examiner/question-bank-part-3.md": "2e9f7e980a361340e9c6b7db3452a88b60d7f9a5d58fd0e6cf37c1e965208b60",
+    "references/ielts-examiner/scoring-and-feedback.md": "12fe456ed9647ac84613c2b1208045316d0067297121ade79f0b13d660fa0a5d",
+    "references/learning-studio.md": "6cfd3c7c9e075536892a5f7441653cff307e7cf89915c239ec727216aa5ffd10",
+    "references/programming.md": "b84cd298a043303b69c52f586221f99e7ec4b3e7d51c851e9cfc532d5ef54522",
+    "references/progress-v2.md": "7ab5892b6ed124ebf1607daca4ec4775f9d66c356befdd87f28b4226c3d16c5e",
+    "references/quality.md": "3889a214ec262ab81e7478602d20d35112ee4366bc1f83dbbf8ad8df2384b4e3",
+    "references/teaching.md": "eb291cd4ff8ccc7213e0ddbf04b6f9bfbb571d134b7eb93180863c66b0be1bf5",
+    "scripts/cards.py": "bd24d765ff87477275892ed2eea4313bc85de0eb2983c144a4846b032d1699ce",
+    "scripts/experience.py": "423b5c8145ed5818fca73b21f8100dbc5f5b1c57237d39c11e966005f14b6fb0",
+    "scripts/journal_merge.py": "ebd920ec597daa8791a49cb51e2e7ea5cdd8d7224207c60f9c617ae03d932705",
+    "scripts/learning.py": "bbd4958e50506cce456509a65dfcd4286df0a9db1fd6048927b4a819d7c8a476",
+    "scripts/lesson.py": "5bf73766c91557599fea8cb561593646df2fae49ca7841a7ca3822d7b093187e",
+    "scripts/programming.py": "df5c127d27cdfb99456a8eeca0fb88736c1fe72300faef2143e11c360da9afba",
+    "scripts/quality.py": "4f13d08ee378646c23a8f01fc8bb8c7d9a6a33ebd41cde64610ff06d780dd98c",
+    "SKILL.md": "4d757b5708d3962fe978af87bce83d7e6cbb43339e2d649b7c6e898c24eb2e12"
+  }
+}
