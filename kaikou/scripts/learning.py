@@ -30,6 +30,9 @@ def route(text, active=None):
     """Conservative command matcher. None leaves normal questions or learner answers alone."""
     if not isinstance(text, str):
         return None
+    from .experience import intent
+    if intent(text):
+        return "english"
     text = _normal(text)
     if text in {"继续", "继续学", "继续学习"}:
         return active if active in (*_COURSES, "english") else "menu"

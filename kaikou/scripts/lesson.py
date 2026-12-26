@@ -1,4 +1,4 @@
-"""KAIKOU 6.0.1 pure transitions. Caller supplies linguistic judgments and commits with CAS."""
+"""KAIKOU formal lessons. Caller supplies linguistic judgments and commits with CAS."""
 
 import re
 from copy import deepcopy

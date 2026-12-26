@@ -1,0 +1,65 @@
+{
+  "band": {
+    "title": "地下乐队", "role": "Maya · 主唱", "skill": "negotiate",
+    "episodes": [
+      ["上台前断了一根弦。和主唱商量开场办法。", "The doors open in five minutes and your guitar is missing a string. How do we start the show?"],
+      ["临时加演一首歌。为你的选曲争取支持。", "The crowd wants one more song, but our drummer has a train to catch. What's your call?"],
+      ["争取下一场演出的公平条件。", "The venue wants us back on Friday, but they only offered free drinks. What should we ask for?"]
+    ],
+    "after": ["I'm with you this time.", "I can go along with part of that.", "I still need a backup plan."]
+  },
+  "rent": {
+    "title": "地铁口的公寓", "role": "Sam · 房东", "skill": "persuade",
+    "episodes": [
+      ["争取一次不打扰邻居的隔音测试。", "I've got another viewing in five minutes, and the baby upstairs is asleep. How would you test the soundproofing?"],
+      ["月租要价 3200，争取更合适的条件。", "Someone else is prepared to pay the full rent. Why should I take your offer?"],
+      ["邻居听见夜间噪声。商定一个可验证的办法。", "The neighbors heard music last night, but you say you were away. How do we sort this out?"]
+    ],
+    "after": ["You've earned some flexibility.", "I can only offer a small concession.", "My original conditions still stand."]
+  },
+  "factory": {
+    "title": "周一的客户会议", "role": "Robin · 海外客户", "skill": "explain",
+    "episodes": [
+      ["模拟案例。解释一个时有时无的异响，区分事实和猜测。", "Your team couldn't reproduce the noise this morning. Why did our customer hear it twice yesterday?"],
+      ["客户催要结论。争取验证时间，约定下一次沟通。", "My director wants an answer by noon. What can I honestly tell her?"],
+      ["对方不接受单次复测。说清如何判断问题已解决。", "One quiet sample isn't enough for me. What evidence would change my mind?"]
+    ],
+    "after": ["Your last update helped our team.", "We agreed on the next check only.", "My team is still skeptical."]
+  },
+  "travel": {
+    "title": "行李去了别的城市", "role": "Jules · 值班经理", "skill": "clarify",
+    "episodes": [
+      ["没有行李牌，帮工作人员认出你的箱子。", "I've got three almost identical black cases here. How can I tell which one is yours?"],
+      ["明早要出发，协商跨城交接。", "Our driver can't reach your hotel until tomorrow afternoon. Where could we meet instead?"],
+      ["同伴拿错了背包。解释经过，提出补救。", "Another passenger says her backpack is missing. Can you walk me through what happened?"]
+    ],
+    "after": ["We've got a match.", "One detail still needs checking.", "We need another way to verify this."]
+  },
+  "choice": {
+    "title": "两份邀请", "role": "Alex · 直言的朋友", "skill": "disagree",
+    "episodes": [
+      ["好友认为你只图安逸。回应他的质疑。", "You say you want freedom at work. How do you know you're not just avoiding a challenge?"],
+      ["薪资更高的工作要频繁出差，解释取舍。", "They've raised the offer, but you'd be away every other week. Does that change anything?"],
+      ["半年后重新评价决定。承认代价也可以。", "It's been six months. What would make you reconsider the choice you made?"]
+    ],
+    "after": ["I see why that matters to you.", "I'm still on the fence.", "I'm not convinced yet."]
+  },
+  "mystery": {
+    "title": "消失的返场票", "role": "Nora · 剧场管理员", "skill": "clarify",
+    "episodes": [
+      ["同一个座位出现两张票。问出一条能核实的线索。", "Both tickets say seat B12, and both scans were accepted. What would you like me to check first?"],
+      ["记录显示两次入场只差十秒，提出可检验的解释。", "Both scans happened ten seconds apart at different doors. What could explain that?"],
+      ["发现座位号重复，但场次可能不同。向观众解释。", "The printer left the showtime off both tickets. What should we tell the people waiting outside?"]
+    ],
+    "after": ["That lead checked out.", "The clue only settles part of it.", "That lead was a dead end."]
+  },
+  "abroad": {
+    "title": "平行人生", "role": "Casey · 新室友", "skill": "narrate",
+    "episodes": [
+      ["刚到陌生城市，讲一件让你改变第一印象的小事。", "You looked surprised on the way home. What happened on your first day here?"],
+      ["用一个故事让室友理解家乡的习惯。", "You said dinner works differently back home. What was it like growing up there?"],
+      ["室友要搬走，为告别聚会挑一段回忆。", "If we could relive one day from this year, which one would you pick?"]
+    ],
+    "after": ["That story stayed with me.", "I'm starting to get the picture.", "I think I missed the point."]
+  }
+}
